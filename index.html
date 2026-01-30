@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyTube Player - Event-Driven Programming Lab</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-background">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="20" cy="20" r="18" stroke="url(#gradient)" stroke-width="3"/>
+                    <polygon points="16,12 16,28 28,20" fill="url(#gradient)"/>
+                    <defs>
+                        <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#FF6B9D;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#C371F5;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span>MyTube</span>
+            </div>
+            <button class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="app-container">
+        <!-- Left Panel - Video Player -->
+        <div class="video-panel">
+            <div class="panel-header">
+                <h1>Now Playing</h1>
+                <div class="header-accent"></div>
+            </div>
+
+            <!-- Video Player -->
+            <div class="player-wrapper">
+                <div class="video-frame">
+                    <iframe id="videoPlayer" src="https://geo.dailymotion.com/player.html?video=x82hnx2" style="width:100%; height:100%; position:absolute; left:0px; top:0px; overflow:hidden; border:none;" allowfullscreen title="Dailymotion Video Player" allow="web-share"></iframe>
+                </div>
+            </div>
+
+            <!-- Controls Card -->
+            <div class="controls-card">
+                <div class="control-group">
+                    <div class="button-cluster">
+                        <button class="control-btn primary" id="playBtn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                            </svg>
+                            <span>Play</span>
+                        </button>
+                        <button class="control-btn secondary" id="pauseBtn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="6" y="4" width="4" height="16"></rect>
+                                <rect x="14" y="4" width="4" height="16"></rect>
+                            </svg>
+                            <span>Pause</span>
+                        </button>
+                        <button class="control-btn tertiary" id="stopBtn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="5" y="5" width="14" height="14"></rect>
+                            </svg>
+                            <span>Stop</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="volume-control">
+                    <div class="volume-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        </svg>
+                    </div>
+                    <div class="volume-track">
+                        <input type="range" id="volumeSlider" min="0" max="100" value="60">
+                        <div class="volume-fill"></div>
+                    </div>
+                    <div class="volume-percentage" id="volumeValue">60%</div>
+                </div>
+            </div>
+
+            <!-- Status Card -->
+            <div class="status-card">
+                <div class="status-row">
+                    <div class="status-indicator">
+                        <div class="pulse-dot"></div>
+                        <span class="label">Status</span>
+                    </div>
+                    <span class="value" id="statusText">Paused</span>
+                </div>
+                <div class="status-row">
+                    <div class="status-indicator">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        </svg>
+                        <span class="label">Volume</span>
+                    </div>
+                    <span class="value" id="volumeDisplay">60%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel - Event Log & Suggestions -->
+        <div class="side-panel" id="sidePanel">
+            <!-- Event Log -->
+            <div class="log-section">
+                <div class="section-header">
+                    <h2>Activity Monitor</h2>
+                    <div class="live-indicator">
+                        <span class="dot"></span>
+                        <span>LIVE</span>
+                    </div>
+                </div>
+                <div class="event-terminal" id="eventLog">
+                    <div class="terminal-line">
+                        <span class="timestamp">[Ready]</span>
+                        <span class="message">Video player initialized</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Suggested Videos -->
+            <div class="suggestions-section">
+                <div class="section-header">
+                    <h2>Up Next</h2>
+                </div>
+                <div class="video-grid">
+                    <div class="video-card">
+                        <div class="video-thumb">
+                            <div class="thumb-overlay">🎬</div>
+                            <div class="duration">12:34</div>
+                        </div>
+                        <div class="video-details">
+                            <h3>Amazing Nature Documentary</h3>
+                            <p class="channel">Nature Channel</p>
+                            <p class="views">2M views</p>
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <div class="video-thumb">
+                            <div class="thumb-overlay">🎵</div>
+                            <div class="duration">45:20</div>
+                        </div>
+                        <div class="video-details">
+                            <h3>Epic Music Compilation</h3>
+                            <p class="channel">Music Hub</p>
+                            <p class="views">5M views</p>
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <div class="video-thumb">
+                            <div class="thumb-overlay">🎮</div>
+                            <div class="duration">23:15</div>
+                        </div>
+                        <div class="video-details">
+                            <h3>Gaming Highlights 2024</h3>
+                            <p class="channel">GameZone</p>
+                            <p class="views">1.5M views</p>
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <div class="video-thumb">
+                            <div class="thumb-overlay">🍳</div>
+                            <div class="duration">18:42</div>
+                        </div>
+                        <div class="video-details">
+                            <h3>Cooking Tutorial - Easy Recipes</h3>
+                            <p class="channel">Chef's Kitchen</p>
+                            <p class="views">800K views</p>
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <div class="video-thumb">
+                            <div class="thumb-overlay">✈️</div>
+                            <div class="duration">32:08</div>
+                        </div>
+                        <div class="video-details">
+                            <h3>Travel Vlog - Paris Adventures</h3>
+                            <p class="channel">Travel Tales</p>
+                            <p class="views">3M views</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
